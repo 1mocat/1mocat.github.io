@@ -94,6 +94,32 @@
 		updateSpy();
 	}
 
+	// QR code dialog: opens from the QR buttons, or straight away when the page is loaded at #qr
+	var qr = document.getElementById('qr-dialog');
+	if (qr && typeof qr.showModal === 'function') {
+		var openQr = function () { if (!qr.open) qr.showModal(); };
+		var qrButtons = document.querySelectorAll('.qr-open');
+		for (var b = 0; b < qrButtons.length; b++) {
+			qrButtons[b].addEventListener('click', function (e) { e.preventDefault(); openQr(); });
+		}
+		qr.querySelector('.qr-close').addEventListener('click', function () { qr.close(); });
+		// a tap on the dimmed backdrop (outside the card) closes it too
+		qr.addEventListener('click', function (e) {
+			var r = qr.getBoundingClientRect();
+			if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) qr.close();
+		});
+		// leaving #qr in the address bar would reopen the dialog on reload, so drop it once closed
+		qr.addEventListener('close', function () {
+			if (window.location.hash === '#qr') history.replaceState(null, '', window.location.pathname + window.location.search);
+		});
+		if (window.location.hash === '#qr') openQr();
+		window.addEventListener('hashchange', function () { if (window.location.hash === '#qr') openQr(); });
+	} else if (qr) {
+		// browsers without <dialog>: the buttons fall back to opening the image itself
+		var fallback = document.querySelectorAll('.qr-open');
+		for (var f = 0; f < fallback.length; f++) fallback[f].setAttribute('href', 'images/qr-homepage.svg');
+	}
+
 	// mobile top bar: slide away while scrolling down the page, come back when scrolling up
 	var bar = document.getElementById('mobile-bar');
 	if (bar) {

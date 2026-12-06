@@ -500,7 +500,26 @@
 		#colorlib-main .ftco-section .container > .row { margin-left: 0; margin-right: 0; }
 		#colorlib-main .ftco-section .container > .row > [class*="col-"] { padding-left: 0; padding-right: 0; }
 	}
-	@media (max-width: 374.98px) { :root { --gutter: 16px; } }
+	@media (max-width: 374.98px) {
+		:root { --gutter: 16px; }
+		/* six contact buttons still fit on one row of a 320px phone */
+		.hero-social { gap: 6px; }
+		.hero-social a { width: 40px; height: 40px; font-size: 17px; }
+	}
+	/* sidebar: QR code pill under the social icons */
+	.aside-qr { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 7px 16px; border-radius: 20px; background: #dfe6ef; color: #203655 !important; font-size: 14px; font-weight: 600; text-decoration: none !important; transition: background 0.2s ease, color 0.2s ease; }
+	.aside-qr:hover { background: #203655; color: #fff !important; }
+	/* QR code dialog: white card, the code as large as the screen allows */
+	#qr-dialog { border: 0; border-radius: 20px; padding: 28px 24px 22px; background: #fff; color: #203655; text-align: center; width: min(88vw, 380px); max-width: none; box-shadow: 0 20px 60px rgba(32,54,85,0.35); }
+	#qr-dialog::backdrop { background: rgba(16,27,43,0.72); }
+	#qr-dialog img { display: block; width: 100%; height: auto; max-width: 320px; margin: 0 auto 14px; image-rendering: pixelated; }
+	#qr-dialog p { margin: 0; }
+	#qr-dialog .qr-name { font-family: "Poppins", Arial, sans-serif; font-weight: 700; font-size: 22px; color: #1a2a3a; }
+	#qr-dialog .qr-url { font-size: 15px; color: #3d4654; margin-top: 2px; }
+	#qr-dialog .qr-hint { font-size: 13px; color: #7a838f; margin-top: 8px; }
+	#qr-dialog .qr-close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #e9eef5; color: #203655; font-size: 17px; cursor: pointer; }
+	#qr-dialog .qr-close:hover { background: #203655; color: #fff; }
+	#qr-dialog .qr-close:focus:not(:focus-visible) { outline: none; }
 	/* desktop: render the whole page 10% larger, the same as a browser zoom of 110%.
 	   Viewport units are not scaled by zoom, so the ones in use are divided by 1.1 to compensate. */
 	@media (min-width: 1200px) {
@@ -550,6 +569,7 @@
 					<a href="https://www.linkedin.com/in/chengquan-guo-ba57782b9/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
 					<a href="https://x.com/ChengquanGuo" target="_blank" rel="noopener" title="X (Twitter)" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
 				</div>
+				<a href="#qr" class="qr-open aside-qr" title="QR code: scan to open this page"><i class="fas fa-qrcode"></i> QR code</a>
 			</div>
 			<nav id="colorlib-main-menu" role="navigation" class="main-menu-container">
 				<ul>
@@ -607,6 +627,7 @@
 								<a href="https://scholar.google.com/citations?user=ubFLQuEAAAAJ&hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
 								<a href="https://www.linkedin.com/in/chengquan-guo-ba57782b9/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
 								<a href="https://x.com/ChengquanGuo" target="_blank" rel="noopener" title="X (Twitter)" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+								<a href="#qr" class="qr-open" title="QR code: scan to open this page" aria-label="Show QR code for this page"><i class="fas fa-qrcode"></i></a>
 							</div>
 								<p class="bio-meta mb-4">
 									I am a second-year PhD student in the <a href="https://aisecure.github.io/" target="_blank">Secure Learning Lab</a> at <span style="white-space: nowrap;"><img src="images/uchicago-shield.png" class="inline-logo" alt="University of Chicago shield" width="76" height="96"> <a href="https://cs.uchicago.edu/" target="_blank">the</a></span><a href="https://cs.uchicago.edu/" target="_blank"> University of Chicago</a>, advised by <a href="https://aisecure.github.io/" target="_blank">Prof. Bo Li</a> and <a href="https://zhangce.github.io" target="_blank">Prof. Ce Zhang</a>.
@@ -1009,6 +1030,16 @@
 			<!-- <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=IjyhZmwA2irVzg__K87AC-9L8d2bj_lGU6M_TRIVeWc"></script> -->
 
 			
+	<!-- QR code of this page, for meeting people in person: hold the phone up and they scan it.
+	     Opens from the QR buttons, or directly at www.chengquanguo.com/#qr -->
+	<dialog id="qr-dialog" aria-labelledby="qr-title">
+		<button type="button" class="qr-close" aria-label="Close"><i class="fas fa-times"></i></button>
+		<img src="images/qr-homepage.svg" alt="QR code linking to www.chengquanguo.com" width="320" height="320">
+		<p id="qr-title" class="qr-name">Chengquan Guo</p>
+		<p class="qr-url">www.chengquanguo.com</p>
+		<p class="qr-hint">Scan with your phone camera</p>
+	</dialog>
+
 	<!-- loader -->
 	<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
 			<circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
