@@ -224,14 +224,14 @@
 		.mobile-name, #mobile-nav a { text-shadow: 0 0 6px rgba(255,255,255,0.95), 0 0 2px rgba(255,255,255,0.9); }
 		#mobile-nav a.colorlib-active { background: #203655; color: white; text-shadow: none; }
 		#colorlib-main { padding-top: 88px; }
-		#news, #research, #impact, #honors, #service { scroll-margin-top: 96px; }
+		#news, #research, #experience, #impact, #honors, #service { scroll-margin-top: 96px; }
 		.hero-wrap { min-height: calc(100vh - 88px) !important; }
 		.hero-inner { padding: 20px 0 110px; }
 		.hero-wrap .text .img { width: 150px !important; height: 150px !important; margin-left: auto; margin-right: auto; }
 		.hero-wrap .text p.bio-meta { font-size: 1rem !important; line-height: 1.65; }
 		.hero-wrap h1 { font-size: 1.6rem !important; }
 		.ftco-section .container { padding-left: 16px; padding-right: 16px; }
-		#honors ul li, #impact ul li, #service ul li { padding-left: 38px !important; }
+		#honors ul li, #experience ul li, #impact ul li, #service ul li { padding-left: 38px !important; }
 		#selected_work ul li h4:first-child { font-size: 1.15em !important; line-height: 1.35; }
 		#selected_work ul li h4:nth-child(2) { font-size: 0.92em !important; line-height: 1.5; }
 		#selected_work ul li h4 br { display: none; }
@@ -241,8 +241,8 @@
 		#selected_work a.btn { width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%; margin-right: 4px; font-size: 16px; }
 		#selected_work a.btn .btn-icon, #selected_work a.btn i { margin-right: 0; }
 		#selected_work a.btn .btn-icon { width: 18px; height: 18px; }
-		#honors ul li h4, #impact ul li h4, #service ul li h4 { font-size: 1.1em !important; }
-		#honors ul li span, #impact ul li span, #service ul li span { font-size: 0.95em; }
+		#honors ul li h4, #experience ul li h4, #impact ul li h4, #service ul li h4 { font-size: 1.1em !important; }
+		#honors ul li span, #experience ul li span, #impact ul li span, #service ul li span { font-size: 0.95em; }
 		.heading-section h2 { font-size: 1.7em !important; }
 	}
 	@media (max-width: 400px) {
@@ -255,7 +255,7 @@
 
 	/* in-page navigation */
 	html { scroll-behavior: smooth; }
-	#news, #research, #impact, #honors, #service { scroll-margin-top: 16px; }
+	#news, #research, #experience, #impact, #honors, #service { scroll-margin-top: 16px; }
 	#colorlib-aside #colorlib-main-menu ul li { margin-bottom: 10px !important; }
 	#colorlib-aside #colorlib-logo { margin-bottom: 0.5em; }
 	.aside-contact { margin-bottom: 30px; padding-bottom: 26px; border-bottom: 1px solid #d8dee6; }
@@ -280,7 +280,7 @@
 	@media (max-width: 576px) { .news-list li { flex-direction: column; gap: 0; } .news-date { flex: none; } }
 
 	/* honors and service share the left edge of the paper titles */
-	#honors ul li, #impact ul li, #service ul li { padding-left: 58px !important; }
+	#honors ul li, #experience ul li, #impact ul li, #service ul li { padding-left: 58px !important; }
 
 	/* paper TL;DR + figure toggle */
 	/* paper entry: the venue tag is the first inline box of the title, so a long title wraps back under it;
@@ -437,8 +437,8 @@
 		.news-date { display: inline-block; padding: 0 8px; margin-right: 6px; line-height: 1.6; }
 	}
 	.news-text { font-size: var(--fs-body); line-height: 1.6; color: var(--text); }
-	#honors ul li h4, #impact ul li h4, #service ul li h4 { font-size: var(--fs-body) !important; font-weight: 600 !important; line-height: 1.6; }
-	#honors ul li span, #impact ul li span, #service ul li span { font-size: var(--fs-body) !important; font-weight: 400 !important; color: var(--muted); }
+	#honors ul li h4, #experience ul li h4, #impact ul li h4, #service ul li h4 { font-size: var(--fs-body) !important; font-weight: 600 !important; line-height: 1.6; }
+	#honors ul li span, #experience ul li span, #impact ul li span, #service ul li span { font-size: var(--fs-body) !important; font-weight: 400 !important; color: var(--muted); }
 
 	/* spacing rhythm: 8 inside an entry, 34 between entries, 55 between sections */
 	#colorlib-main section.ftco-section { margin-top: 0 !important; padding: var(--sp-5) 0 0 !important; }
@@ -453,19 +453,21 @@
 	.news-list { padding: 0; margin: 0; }
 	.news-list li { padding: 0; margin-bottom: var(--sp-1); }
 	.news-list li:last-child { margin-bottom: 0; }
-	#honors ul, #impact ul, #service ul { margin-bottom: 0; }
+	#honors ul, #experience ul, #impact ul, #service ul { margin-bottom: 0; }
 	/* Industry Impact: the organisation leads the line as plain bold text, the project names are bold,
 	   and the report links carry the gold underline of the accepted-venue tags */
-	#impact ul li span.impact-org { color: var(--ink); font-weight: 700 !important; }
+	#experience ul li span.impact-org, #impact ul li span.impact-org { color: var(--ink); font-weight: 700 !important; }
 	/* organisation logos sit in the 58px left gutter like bullets, centred in one 46 x 22 box,
 	   so the three organisation names start on the same edge as the paper titles */
-	#impact ul li { position: relative; }
+	#experience ul li, #impact ul li { position: relative; }
 	.impact-logo { position: absolute; left: 0; top: 2px; width: 46px; height: 22px; object-fit: contain; }
-	#impact ul li span.impact-text { color: var(--text); line-height: 1.6; }
+	/* a square logo would shrink to 22px in that box, so it gets the full line height instead */
+	.impact-logo.logo-square { top: 1px; height: 24px; }
+	#experience ul li span.impact-text, #impact ul li span.impact-text { color: var(--text); line-height: 1.6; }
 	#impact ul li strong { color: var(--ink); font-weight: 700; }
 	#impact ul li a { color: var(--ink); font-weight: 600; border-bottom: 2px solid #d9c1a1; text-decoration: none; }
 	#impact ul li a:hover { color: #b08a55; border-bottom-color: #b08a55; }
-	#honors ul li, #impact ul li, #service ul li { margin-bottom: var(--sp-1); }
+	#honors ul li, #experience ul li, #impact ul li, #service ul li { margin-bottom: var(--sp-1); }
 	/* the block is as wide as its longest line and sits in the middle of the column */
 	.aligned-block { width: fit-content; max-width: 100%; margin: 0 auto; }
 	/* ---------- mobile: a one-row bar of section tabs, contact buttons under the name,
@@ -486,7 +488,7 @@
 		/* the name always stays on one line; its size follows the screen width instead */
 		.hero-wrap .desc h1 { margin-bottom: var(--sp-2) !important; white-space: nowrap; }
 		#colorlib-main { padding-top: var(--bar-h); }
-		#news, #research, #impact, #honors, #service { scroll-margin-top: calc(var(--bar-h) + 8px); }
+		#news, #research, #experience, #impact, #honors, #service { scroll-margin-top: calc(var(--bar-h) + 8px); }
 		.hero-wrap { min-height: calc(100vh - var(--bar-h)) !important; }
 		/* other tap targets */
 		#selected_work a.btn { width: 44px; height: 44px; margin-right: 4px; }
@@ -535,7 +537,7 @@
 			<nav id="mobile-nav" aria-label="Sections">
 				<a href="#" class="colorlib-active">Home</a>
 				<a href="#news">News</a>
-				<a href="#research" data-spy-also="impact">Publications</a>
+				<a href="#research" data-spy-also="experience impact">Publications</a>
 				<!-- Academic Service is short and sits right under Honors, so this tab covers both -->
 				<a href="#honors" data-spy-also="service">Honors</a>
 			</nav>
@@ -566,6 +568,11 @@
 					<li style="margin-bottom: 20px;">
 						<a href="#research" style="text-decoration: none;">
 							<i class="fas fa-book-open"></i> Publications
+						</a>
+					</li>
+					<li style="margin-bottom: 20px;">
+						<a href="#experience" style="text-decoration: none;">
+							<i class="fas fa-briefcase"></i> Industry Experience
 						</a>
 					</li>
 					<li style="margin-bottom: 20px;">
@@ -612,7 +619,6 @@
 									I am a second-year PhD student in the <a href="https://aisecure.github.io/" target="_blank">Secure Learning Lab</a> at <span style="white-space: nowrap;"><img src="images/uchicago-shield.png" class="inline-logo" alt="University of Chicago shield" width="76" height="96"> <a href="https://cs.uchicago.edu/" target="_blank">the</a></span><a href="https://cs.uchicago.edu/" target="_blank"> University of Chicago</a>, advised by <a href="https://aisecure.github.io/" target="_blank">Prof. Bo Li</a> and <a href="https://zhangce.github.io" target="_blank">Prof. Ce Zhang</a>.
 									<strong class="bio-focus">I study the safety and security of LLM agents, focusing on automated red teaming, prompt injection, and contextual privacy.</strong>
 									Before that, I did my undergraduate studies at <a href="https://www.zju.edu.cn/english/" target="_blank">Zhejiang University</a> (2021&ndash;2025).
-									I was a research intern at <a href="https://www.microsoft.com/en-us/research/" target="_blank">Microsoft Research</a> in Summer 2026.
 								<!-- in <strong>software engineering and security.</strong> -->
 								<!-- During my internship, I have focused primarily on code agents and large language models (LLMs), while maintaining a broader interest in other areas of safety and security within artificial intelligence.</p> -->
 								<!-- <br>My long-term goal is to promote the secure and responsible deployment of artificial intelligence systems in real-world applications. -->
@@ -889,8 +895,28 @@
 				</div>
 			</section>
 
-			<!-- Impact, Honors and Service share one centred block, so their lines start on one left edge -->
+			<!-- Experience, Impact, Honors and Service share one centred block, so their lines start on one left edge -->
 			<section class="aligned-block">
+			<section class="ftco-section" style="padding-top: 10px;">
+				<div id="experience" class="container">
+					<div class="row justify-content-center mb-3 pb-1">
+						<div class="col-md-7 heading-section text-center ftco-animate">
+							<h2 class="mb-3" style="font-size: 2em;">Industry Experience</h2>
+						</div>
+					</div>
+					<div class="row ftco-animate">
+						<div class="col-md-12">
+							<ul class="list-unstyled">
+								<li>
+									<span class="impact-org"><img src="images/logos/microsoft.svg" class="impact-logo logo-square" alt="" width="21" height="21">Microsoft Research:</span>
+									<span class="impact-text">Research Intern in the <strong>Deep Learning Group</strong> in Summer 2026, working on the safety and security of LLM agents with a focus on prompt injection.</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</section>
+
 			<section class="ftco-section" style="padding-top: 10px;">
 				<div id="impact" class="container">
 					<div class="row justify-content-center mb-3 pb-1">

@@ -65,7 +65,7 @@
 			}
 		}
 		for (var t = 0; t < spy.length; t++) {
-			var on = spy[t].id === current || (current !== '' && spy[t].also === current);
+			var on = spy[t].id === current || (current !== '' && !!spy[t].also && spy[t].also.split(' ').indexOf(current) >= 0);
 			spy[t].node.classList.toggle('colorlib-active', on);
 			// keep the active chip visible in the horizontally scrolling mobile nav
 			if (on && spy[t].node.parentNode.id === 'mobile-nav') {
